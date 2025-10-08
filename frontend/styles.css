@@ -1,0 +1,101 @@
+/* Настройки сброса */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Общий стиль тела страницы */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+/* Главный контейнер задач */
+#tasks {
+    width: 60%;
+    max-width: 800px;
+    min-width: 300px;
+    background-color: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Оформление отдельных задач */
+.task-item {
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background-color: #fff;
+    border-left: 4px solid #ffc107;
+    transition: all 0.3s ease-in-out;
+}
+
+.task-item.completed {
+    opacity: 0.6;
+    text-decoration: line-through;
+    border-left-color: green;
+}
+
+.task-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.task-status {
+    font-style: italic;
+    color: gray;
+}
+
+/* Форматы ссылок */
+a {
+    color: blue;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Сообщения ошибок и успехов */
+.error-message {
+    color: red;
+    font-weight: bold;
+    margin-top: 1rem;
+}
+
+.success-message {
+    color: green;
+    font-weight: bold;
+    margin-top: 1rem;
+}
+
+/* Темная тема (можно переключать) */
+.dark-mode body {
+    background-color: #333;
+    color: #f4f4f4;
+}
+
+.dark-mode #tasks {
+    background-color: #444;
+    color: #ccc;
+}
+
+.dark-mode a {
+    color: cyan;
+}
+
+/* Минимальная адаптивность */
+@media screen and (max-width: 768px) {
+    #tasks {
+        width: 90%;
+    }
+}
