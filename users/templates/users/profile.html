@@ -1,0 +1,32 @@
+<h2>Профиль пользователя</h2>
+<div class="profile-info">
+    <h3>Информация о пользователе</h3>
+    <p>Имя пользователя: {{ user.username }}</p>
+    <p>Email: {{ user.email }}</p>
+    <p>Дата регистрации: {{ user.date_joined }}</p>
+</div>
+
+<h3>Мои задачи</h3>
+<ul>
+    {% for task in user_tasks %}
+    <li>
+        <a href="{% url 'task_detail' task.pk %}">{{ task.title }}</a>
+        <p>Статус: {{ task.status }}</p>
+        <p>Срок: {{ task.deadline }}</p>
+    </li>
+    {% empty %}
+    <p>Нет задач</p>
+    {% endfor %}
+</ul>
+
+<h3>Мои списки задач</h3>
+<ul>
+    {% for tasklist in user_tasklists %}
+    <li>
+        <a href="{% url 'tasklist_detail' tasklist.pk %}">{{ tasklist.title }}</a>
+        <p>Создано: {{ tasklist.created_at }}</p>
+    </li>
+    {% empty %}
+    <p>Нет списков задач</p>
+    {% endfor %}
+</ul>

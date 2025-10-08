@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Главная страница</title>
+</head>
+<body>
+    <header>
+        <h1>Добро пожаловать в систему управления задачами</h1>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="{% url 'task_list' %}">Список задач</a></li>
+            <li><a href="{% url 'tasklist_list' %}">Списки задач</a></li>
+        </ul>
+    </nav>
+    <main>
+        <p>Здесь будет располагаться основная информация и быстрые ссылки</p>
+    </main>
+    <footer>
+        <p>&copy; 2025 Ваша компания</p>
+    </footer>
+</body>
+</html>

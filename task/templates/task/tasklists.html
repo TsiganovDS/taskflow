@@ -1,0 +1,71 @@
+<h1>Список задач</h1>
+<ul id="task-list">
+    {% for task in tasks %}
+    <li data-id="{{ task.pk }}">
+        {{ task.title }}
+        (Исполнитель: {{ task.assignee.username }})
+        <button class="complete-task">Выполнить</button>
+        <button class="assign-task" data-task-id="{{ task.pk }}">Назначить</button>
+    </li>
+    {% endfor %}
+</ul>
+
+<!-- Форма для выбора исполнителя и срока -->
+<div id="assign-task-modal" style="display:none;">
+    <h3>Назначение задачи</h3>
+    <form id="assign-task-form">
+        <label for="assignee">Исполнитель:</label>
+        <select name="assignee" id="assignee">
+            {% for user in users %}
+            <option value="{{ user.pk }}">{{ user.username }}</option>
+            {% endfor %}
+        </select>
+        <label for="due_date">Срок выполнения:</label>
+        <input type="date" name="due_date" id="due_date" required>
+        <button type="button" onclick="assignTask()">Назначить</button>
+    </form>
+</div>
+
+<script>
+let currentTaskId = null;
+
+document.addEventListener('DOMContentLoaded', function() {
+    const taskList = document.getElementById('task-list');
+
+    // Обработчик для кнопки "Назначить"
+    taskList.addEventListener('click', function(event) {
+        if (event.target.classList.contains('assign-task')) {
+            currentTaskId = event.target.dataset.taskId;
+            showAssignModal();
+        }
+    });
+});
+
+function showAssignModal() {
+    document.getElementById('assign-task-modal').style.display = 'block';
+}
+
+function assignTask() {
+    const taskId = currentTaskId;
+    const assigneeId = document.getElementById('assignee').value;
+    const dueDate = document.getElementById('due_date').value;
+
+    fetch(`/tasks/${taskId}/assign/`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            assignee: assigneeId,
+            due_date: dueDate
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log('Задача назначена:', data);
+        document.getElementById('assign-task-modal').style.display = 'none';
+        location.reload();
+    })
+    .catch(error => console.error('Ошибка:', error));
+}
+</script>

@@ -1,12 +1,15 @@
+import os
+
 from aiogram import Bot, Dispatcher, F
 from aiogram.client.default import DefaultBotProperties
 from aiogram.types import Message
 from aiogram.filters.command import CommandStart
 from aiogram.enums import ParseMode
 
-TOKEN = "7317704732:AAEEdVcWQmyg32TUwWuu_P4M0nGIaw6ORls"
+TELEGRAM_API_TOKEN = os.getenv("TELEGRAM_API_TOKEN")
 
-bot = Bot(TOKEN, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
+
+bot = Bot(TELEGRAM_API_TOKEN, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
 dp = Dispatcher()
 
 @dp.message(CommandStart())
